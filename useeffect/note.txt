@@ -1,0 +1,48 @@
+useEffect means ---> Side Effect
+
+first -> side-effect function means mount
+second -> clean up function means unmount
+third -> this is comma separated array
+
+useEffect(() => {
+  first
+
+  return () => {
+    second
+  }
+}, [third])
+
+
+variation: 1
+runs on every render
+  useEffect(() => {
+    alert("Hello World");
+  });
+
+variation: 2
+run on, only first render
+  useEffect(() => {
+    alert("Hello World");
+  }, [])
+
+
+variation: 3
+i will run every time when count is updated
+  useEffect(() => {
+    alert("Hello World");
+  }, [count]);
+
+variation: 4 -- multiple dependancy
+  useEffect(() => {
+    alert("Hello World");
+  }, [count, count1]);
+
+variation: 5
+let add clean up functions
+  useEffect(() => {
+    alert("Hello World count: " + count);
+
+    return () => {
+      alert("count is unmouted from UI")
+    };
+  }, [count]);
